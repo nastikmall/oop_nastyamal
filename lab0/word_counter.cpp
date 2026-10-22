@@ -17,14 +17,10 @@ void WordCounter::finalizeWord() {
     }
 }
 
-void WordCounter::addLine(std::string &line) {
+void WordCounter::addLine(const std::string &line) {
     for (char c: line) {
         buildWord(c);
     }
-}
-
-void WordCounter::finishProcess() {
-    finalizeWord();
 }
 
 std::map<std::string, int> WordCounter::getWordCounts() const {

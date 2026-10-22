@@ -2,9 +2,7 @@
 #define LAB0_WORD_COUNTER_H
 
 #include <string>
-// #include <list>
 #include <map>
-// #include <vector>
 
 class WordCounter {
     std::map<std::string, int> wordCounts;
@@ -13,12 +11,10 @@ class WordCounter {
 
     void buildWord(unsigned char c);
 
-    void finalizeWord();
-
 public:
-    void addLine(std::string &line);
+    void addLine(const std::string &line);
 
-    void finishProcess();
+    void finalizeWord();
 
     std::map<std::string, int> getWordCounts() const;
 
