@@ -1,6 +1,9 @@
 #ifndef TETRIS_GAME_H
 #define TETRIS_GAME_H
 
+#include <memory>
+
+#include "mode/game_mode.h"
 #include "field.h"
 #include "piece.h"
 
@@ -12,7 +15,7 @@ public:
 
     void move_right();
 
-    void move_down();
+    void move_down(const GameMode &game_mode);
 
     void lock_piece();
 
@@ -32,13 +35,14 @@ public:
 
 private:
     Field field;
-    Piece current_piece;
+
+    std::unique_ptr<Piece> current_piece;
 
     int score;
 
     bool is_valid_position(const Piece &piece) const;
 
-    void update_score();
+    void update_score(const GameMode &game_mode);
 };
 
 #endif //TETRIS_GAME_H

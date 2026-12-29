@@ -14,7 +14,10 @@ add_executable(Tetris
         src/model/game.cpp
         src/view/view.cpp
         src/input/input.cpp
-        src/input/input.h
+        src/mode/classic_mode.cpp
+        src/mode/fast_mode.cpp
+        src/model/bonus_piece.cpp
+        src/model/heavy_piece.cpp
 )
 
 target_include_directories(Tetris PRIVATE

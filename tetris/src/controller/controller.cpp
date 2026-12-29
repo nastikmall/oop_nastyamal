@@ -1,4 +1,6 @@
 #include "controller.h"
+#include "mode/classic_mode.h"
+#include "mode/fast_mode.h"
 
 #include <iostream>
 #include <chrono>
@@ -6,6 +8,9 @@
 
 void Controller::run() {
     input.init();
+
+    choose_mode();
+    std::cout << "\033[2J\033[H";
 
     state_machine.handle_event(GameEvent::START_GAME);
 
@@ -33,7 +38,7 @@ void Controller::run() {
                             need_redraw = true;
                             break;
                         case 's':
-                            game.move_down();
+                            game.move_down(*game_mode);
                             need_redraw = true;
                             break;
                         case 'w':
@@ -65,8 +70,8 @@ void Controller::run() {
 
             auto current_time = std::chrono::steady_clock::now();
             if (state_machine.get_cur_state() == GameState::PLAYING &&
-                current_time - last_drop > std::chrono::seconds(1)) {
-                game.move_down();
+                current_time - last_drop > std::chrono::milliseconds(game_mode->get_drop_interval())) {
+                game.move_down(*game_mode);
                 need_redraw = true;
                 last_drop = current_time;
             }
@@ -114,4 +119,26 @@ void Controller::run() {
     input.read_key();
 
     input.restore();
+}
+
+void Controller::choose_mode() {
+    std::cout << "Choose mode: Classic (press C) or Fast (press F)\n";
+    std::cout << "(P.S. # - regular piece, O - bonus piece, H - heavy piece)\n";
+
+    while (true) {
+        if (input.key_pressed()) {
+            char key = input.read_key();
+
+            if (key == 'c' || key == 'C') {
+                game_mode = std::make_unique<ClassicMode>();
+                return;
+            }
+
+            if (key == 'f' || key == 'F') {
+                game_mode = std::make_unique<FastMode>();
+                return;
+            }
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    }
 }

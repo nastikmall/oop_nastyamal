@@ -2,16 +2,10 @@
 #include "config.h"
 
 #include <iostream>
-//#include <windows.h>
 
 void View::draw(const Game &game, GameState state) {
-    /* HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
-    COORD cursor_position = {0, 0};
-
-    SetConsoleCursorPosition(console, cursor_position); */
-
-    // для перемещения курсора консоли в начало окна,
-    // чтобы перерисовывать поле, не выводить ниже
+    //для перемещения курсора консоли в начало окна,
+    //чтобы перерисовывать поле, не выводить ниже
     std::cout << "\033[H";
 
     const Field &field = game.get_field();
@@ -32,19 +26,24 @@ void View::draw(const Game &game, GameState state) {
         std::cout << '|';
         for (int j = 0; j < config::FIELD_WIDTH; j++) {
             bool occupied = field.is_occupied(j, i);
+            bool current_piece_block = false;
 
             for (const auto &block: blocks) {
                 if (i == piece_y + block.second && j == piece_x + block.first) {
-                    occupied = true;
+                    current_piece_block = true;
+                    break;
                 }
             }
 
-            if (occupied) {
+            if (current_piece_block) {
+                std::cout << piece.get_symbol();
+            } else if (occupied) {
                 std::cout << '#';
             } else {
                 std::cout << ' ';
             }
         }
+
         std::cout << "|\n";
     }
 
@@ -56,7 +55,6 @@ void View::draw(const Game &game, GameState state) {
 
     std::cout << "\nScore: " << score << '\n';
 
-    std::string status(12, ' ');
     if (state == GameState::PAUSED) {
         std::cout << "PAUSED   \n";
     } else if (state == GameState::GAME_OVER) {

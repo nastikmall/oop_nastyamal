@@ -73,3 +73,15 @@ int Piece::get_y() const {
 const std::vector<std::pair<int, int> > &Piece::get_blocks() const {
     return blocks;
 }
+
+int Piece::get_bonus_score() const {
+    return 0;
+}
+
+std::unique_ptr<Piece> Piece::clone() const {
+    return std::make_unique<Piece>(*this);
+}
+
+char Piece::get_symbol() const {
+    return '#';
+}
